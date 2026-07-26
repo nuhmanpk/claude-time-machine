@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Claude Time Machine">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f2430"/>
+      <stop offset="100%" stop-color="#0d1017"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d97757"/>
+      <stop offset="100%" stop-color="#3794ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+
+  <!-- rewind arc: an almost-closed circle with an arrowhead, i.e. history you can walk back -->
+  <path d="M96 64a32 32 0 1 1-9.4-22.6" fill="none" stroke="url(#arc)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M86.6 26v16h-16" fill="none" stroke="url(#arc)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- clock hands -->
+  <path d="M64 46v18l12 8" fill="none" stroke="#f4f6fb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- timeline dots: three edits, the middle one selected -->
+  <circle cx="40" cy="102" r="4" fill="#3794ff" opacity="0.55"/>
+  <circle cx="64" cy="102" r="6" fill="#d97757"/>
+  <circle cx="88" cy="102" r="4" fill="#3794ff" opacity="0.55"/>
+  <path d="M34 102h60" stroke="#3794ff" stroke-width="2" opacity="0.28" stroke-linecap="round"/>
+</svg>

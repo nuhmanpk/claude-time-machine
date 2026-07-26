@@ -1,0 +1,113 @@
+{
+  "name": "claude-time-machine",
+  "displayName": "Claude Time Machine",
+  "description": "Scrub a file's Claude Code edit history, read the reasoning behind each edit, and surgically revert one edit.",
+  "version": "0.1.0",
+  "publisher": "nuhmanpk",
+  "private": true,
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "homepage": "https://github.com/nuhmanpk/claude-time-machine#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nuhmanpk/claude-time-machine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nuhmanpk/claude-time-machine/issues"
+  },
+  "keywords": ["claude", "claude-code", "history", "timeline", "revert", "ai"],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other", "SCM Providers"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeTimeMachine.showTimeline",
+        "title": "Time Machine: Show Timeline",
+        "icon": "$(history)"
+      },
+      {
+        "command": "claudeTimeMachine.enableCapture",
+        "title": "Time Machine: Enable Capture (install hooks)"
+      },
+      {
+        "command": "claudeTimeMachine.disableCapture",
+        "title": "Time Machine: Disable Capture (remove hooks)"
+      },
+      {
+        "command": "claudeTimeMachine.seedMockData",
+        "title": "Time Machine: Seed Mock Data (demo)"
+      },
+      {
+        "command": "claudeTimeMachine.exitPreview",
+        "title": "Time Machine: Exit Historical Preview"
+      },
+      {
+        "command": "claudeTimeMachine.revertEvent",
+        "title": "Time Machine: Revert Edit"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "claudeTimeMachine.revertEvent",
+          "when": "false"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "claudeTimeMachine.showTimeline",
+          "group": "navigation",
+          "when": "editorIsOpen"
+        }
+      ]
+    },
+    "views": {
+      "claudeTimeMachine": [
+        {
+          "type": "webview",
+          "id": "claudeTimeMachine.timeline",
+          "name": "Timeline",
+          "contextualTitle": "Claude Time Machine"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "claudeTimeMachine",
+          "title": "Claude Time Machine",
+          "icon": "$(history)"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Claude Time Machine",
+      "properties": {
+        "claudeTimeMachine.reasoningMaxChars": {
+          "type": "number",
+          "default": 1200,
+          "description": "Truncate reasoning text pulled from the session transcript to this many characters."
+        },
+        "claudeTimeMachine.showGutterMarkers": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a gutter icon next to lines Claude touched."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.7.2"
+  }
+}

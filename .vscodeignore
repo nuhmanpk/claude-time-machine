@@ -1,0 +1,6 @@
+.vscode/**
+src/**
+demo/**
+.claude-time-machine/**
+tsconfig.json
+**/*.map
